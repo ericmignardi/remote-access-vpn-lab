@@ -208,12 +208,12 @@ Menu names below follow OPNsense's current **VPN → OpenVPN → Instances** pag
 
 ### 5.4 Export the client profile
 
-- [ ] **VPN → OpenVPN → Client Export:** server `Bayview Remote Access` · export type **File only** · hostname **`192.0.2.10`** · port 1194
-- [ ] You'll download it from CLIENT01 in Phase 6, so there's no need to save it on the host. If you do, keep it outside the repo (`*.ovpn` is ignored).
+- [x] **VPN → OpenVPN → Client Export:** server `Bayview Remote Access` · export type **File only** · hostname **`192.0.2.10`** · port 1194
+- [x] You'll download it from CLIENT01 in Phase 6, so there's no need to save it on the host. If you do, keep it outside the repo (`*.ovpn` is ignored).
 
 If export insists on a client certificate, the instance is still set to require one: set **Verify client certificate** to none, or create one certificate per user from `Bayview-VPN-CA` and note which you chose.
 
-- [ ] `git push`
+- [x] `git push`
 
 ---
 
