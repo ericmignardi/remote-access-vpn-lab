@@ -1,0 +1,11 @@
+# Secrets and local-only files: never commit
+# VPN client profiles contain the CA and tls-crypt key
+*.ovpn
+# OPNsense configuration backups contain password hashes and private keys
+config-*.xml
+*.xml
+# Installer images
+*.iso
+*.bz2
+# Raw capture files before review (convert/check, then commit only safe .pcapng files)
+*.etl

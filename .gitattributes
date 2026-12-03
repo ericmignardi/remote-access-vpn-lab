@@ -1,0 +1,3 @@
+# Packet captures are binary
+*.pcapng binary
+*.pcap   binary
