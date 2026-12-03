@@ -54,7 +54,7 @@ Step-by-step build plan. **You do every step yourself.** Each step has a check (
 
 ## Phase 1: A second network for "home" (VMnet3) · ~0.25 day
 
-- [ ] VMware → **Edit → Virtual Network Editor → Change Settings** → **Add Network… → VMnet3**
+- [x] VMware → **Edit → Virtual Network Editor → Change Settings** → **Add Network… → VMnet3**
   - Type: **Host-only**
   - Subnet IP `192.0.2.0`, mask `255.255.255.0`
   - **Tick "Use local DHCP service"** → DHCP Settings → start `192.0.2.128`, end `192.0.2.254`
