@@ -9,3 +9,5 @@ config-*.xml
 *.bz2
 # Raw capture files before review (convert/check, then commit only safe .pcapng files)
 *.etl
+# Captures containing authentication traffic (NTLM/Kerberos): keep local, screenshots only
+captures/local-*

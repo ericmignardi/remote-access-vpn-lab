@@ -253,8 +253,8 @@ If export insists on a client certificate, the instance is still set to require 
 
 ## Phase 7: Packet captures · ~0.5–1 day
 
-- [ ] On CLIENT01 as `.\localadmin`, install **Wireshark** (it includes Npcap; free)
-- [ ] Shared folder for saving captures: CLIENT01 → VM → Settings → Options → Shared Folders → Add → this repo's `captures` folder, name `captures` (**not** read-only, since captures are saved into it)
+- [x] On CLIENT01 as `.\localadmin`, install **Wireshark** (it includes Npcap; free)
+- [x] Shared folder for saving captures: CLIENT01 → VM → Settings → Options → Shared Folders → Add → this repo's `captures` folder, name `captures` (**not** read-only, since captures are saved into it)
 
 Capture each of these, save as `.pcapng`, and write 3–5 lines per capture in `captures/README.md`: what you did, the display filter, and what the packets prove.
 
@@ -270,7 +270,7 @@ Capture each of these, save as `.pcapng`, and write 3–5 lines per capture in `
 **Before committing any capture:** apply the filter `ntlmssp or kerberos`. If it matches anything, **don't commit that file.** Authentication exchanges can be cracked offline, even lab ones, and publishing them is a bad habit. Captures 1, 2, 4 and 5 are safe to publish; keep 3 and 6 local and use screenshots instead.
 
 - 📸 One screenshot per capture showing the key packets
-- [ ] `git push`
+- [x] `git push`
 
 > `pktmon` is built into Windows and captures without installing anything (`pktmon start --capture`, `pktmon stop`, `pktmon etl2pcap`). It's worth knowing for servers where you can't install Wireshark.
 
