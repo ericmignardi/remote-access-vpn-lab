@@ -221,21 +221,21 @@ If export insists on a client certificate, the instance is still set to require 
 
 ### 6.1 Prepare CLIENT01 while it's still in the office
 
-- [ ] Sign in as `.\localadmin`. Download the **OpenVPN Community** Windows installer from openvpn.net (Community Downloads, 64-bit MSI) and install it with the defaults.
-- [ ] In Edge, browse to `https://10.10.10.3` (accept the warning), sign in as `root`, and download the client export. Then copy the `.ovpn` file into **`C:\Program Files\OpenVPN\config\`**. Profiles in this global folder can be used by standard users, which is how IT would deploy it.
-- [ ] Sign out. Sign in once as **`schen`**, then as **`drossi`**, then sign out. (This caches their credentials, so they can sign in at home with no domain controller in sight.)
+- [x] Sign in as `.\localadmin`. Download the **OpenVPN Community** Windows installer from openvpn.net (Community Downloads, 64-bit MSI) and install it with the defaults.
+- [x] In Edge, browse to `https://10.10.10.3` (accept the warning), sign in as `root`, and download the client export. Then copy the `.ovpn` file into **`C:\Program Files\OpenVPN\config\`**. Profiles in this global folder can be used by standard users, which is how IT would deploy it.
+- [x] Sign out. Sign in once as **`schen`**, then as **`drossi`**, then sign out. (This caches their credentials, so they can sign in at home with no domain controller in sight.)
 
 ### 6.2 Go home
 
-- [ ] Shut down CLIENT01 → VM → Settings → Network Adapter → **Custom: VMnet3** → power on
-- [ ] Sign in as `schen`. It works with **cached credentials**.
+- [x] Shut down CLIENT01 → VM → Settings → Network Adapter → **Custom: VMnet3** → power on
+- [x] Sign in as `schen`. It works with **cached credentials**.
 - ✔ `ipconfig /all` → address `192.0.2.1xx` from VMware's DHCP; no `bayview.internal` suffix
 - ✔ `ping 10.10.10.10` and `nslookup dc01.bayview.internal` **fail**: the office is out of reach, as it should be
 - 📸 `p6-01-at-home-no-access.png`
 
 ### 6.3 Connect
 
-- [ ] System tray → **OpenVPN GUI** → right-click → **Connect** → username `schen` + her AD password
+- [x] System tray → **OpenVPN GUI** → right-click → **Connect** → username `schen` + her AD password
 - ✔ The icon turns green; `ipconfig` shows the VPN adapter with `10.10.20.x` and DNS `10.10.10.10`
 - ✔ `ping 10.10.10.10` replies · `nslookup dc01.bayview.internal` works · `Test-NetConnection dc01.bayview.internal -Port 445` → `TcpTestSucceeded : True`
 - ✔ `\\dc01.bayview.internal\Company\Office` opens · `gpupdate /force` completes
@@ -245,9 +245,9 @@ If export insists on a client certificate, the instance is still set to require 
 
 ### 6.4 Come back to the office (every session)
 
-- [ ] Disconnect the VPN → shut down CLIENT01 → Network Adapter → **NAT** → power on
+- [x] Disconnect the VPN → shut down CLIENT01 → Network Adapter → **NAT** → power on
 - ✔ `ipconfig /all` → DHCP Server `10.10.10.10`, DNS `10.10.10.10`, address `.100–.199`
-- [ ] `git push`
+- [x] `git push`
 
 ---
 
