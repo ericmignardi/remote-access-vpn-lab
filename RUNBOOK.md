@@ -180,13 +180,13 @@ Menu names below follow OPNsense's current **VPN → OpenVPN → Instances** pag
 
 ### 5.1 VPN certificates (separate from the AD CA on purpose)
 
-- [ ] **System → Trust → Authorities → Add** → Create an internal CA → `Bayview-VPN-CA`, RSA 2048+, SHA256, lifetime 3650 days
-- [ ] **System → Trust → Certificates → Add** → Create an internal certificate → type **Server**, issuer `Bayview-VPN-CA`, common name `fw01-vpn`
-- [ ] (Recommended) **VPN → OpenVPN → Instances → Static Keys → Add** → mode **crypt (tls-crypt)** → generate → name `bayview-tls`
+- [x] **System → Trust → Authorities → Add** → Create an internal CA → `Bayview-VPN-CA`, RSA 2048+, SHA256, lifetime 3650 days
+- [x] **System → Trust → Certificates → Add** → Create an internal certificate → type **Server**, issuer `Bayview-VPN-CA`, common name `fw01-vpn`
+- [x] (Recommended) **VPN → OpenVPN → Instances → Static Keys → Add** → mode **crypt (tls-crypt)** → generate → name `bayview-tls`
 
 ### 5.2 The server instance
 
-- [ ] **VPN → OpenVPN → Instances → Add:**
+- [x] **VPN → OpenVPN → Instances → Add:**
   - Role **Server** · Description `Bayview Remote Access` · Enabled
   - Protocol **UDP (IPv4)** · Port **1194** · Bind address `192.0.2.10` · Type **tun** · Topology **subnet**
   - Server (IPv4) **`10.10.20.0/24`**
@@ -200,8 +200,8 @@ Menu names below follow OPNsense's current **VPN → OpenVPN → Instances** pag
 
 ### 5.3 Firewall rules
 
-- [ ] **Firewall → Rules → WAN → Add:** Pass · IPv4 UDP · source any · destination **WAN address** · port **1194** · description `Allow OpenVPN` · **Log** ✓ → Save → Apply
-- [ ] **Firewall → Rules → OpenVPN → Add:** Pass · IPv4 any · source **OpenVPN net** · destination **LAN net** · description `VPN users to office LAN` · Log ✓ → Save → Apply
+- [x] **Firewall → Rules → WAN → Add:** Pass · IPv4 UDP · source any · destination **WAN address** · port **1194** · description `Allow OpenVPN` · **Log** ✓ → Save → Apply
+- [x] **Firewall → Rules → OpenVPN → Add:** Pass · IPv4 any · source **OpenVPN net** · destination **LAN net** · description `VPN users to office LAN` · Log ✓ → Save → Apply
 - 📸 `p5-01-instance.png` · `p5-02-wan-rule.png` · `p5-03-openvpn-rule.png`
 
 > **Stretch (least privilege):** replace the broad OpenVPN rule with specific ones: DC01 for DNS (53), Kerberos (88), LDAP (389), SMB (445) and the host for `8080`. Document what broke while you tightened it.
