@@ -72,10 +72,10 @@ Step-by-step build plan. **You do every step yourself.** Each step has a check (
 
 ### 2.1 Create the VM
 
-- [ ] **File → New Virtual Machine → Typical** → "I will install the operating system later"
-- [ ] Guest OS: **Other → FreeBSD (newest 64-bit version listed)**
-- [ ] Name `FW01`, keep it in your VMs folder. Disk **20 GB**, single file.
-- [ ] **Customize Hardware:**
+- [x] **File → New Virtual Machine → Typical** → "I will install the operating system later"
+- [x] Guest OS: **Other → FreeBSD (newest 64-bit version listed)**
+- [x] Name `FW01`, keep it in your VMs folder. Disk **20 GB**, single file.
+- [x] **Customize Hardware:**
   - Memory **3 GB** (the installer needs it; you'll lower it to 2 GB after installing)
   - Processors **1**
   - CD/DVD → the OPNsense ISO
@@ -86,23 +86,23 @@ Step-by-step build plan. **You do every step yourself.** Each step has a check (
 
 ### 2.2 Install
 
-- [ ] Power on. At the login prompt use **`installer`** / **`opnsense`**
-- [ ] Choose the keymap → **Install (UFS)** (lighter than ZFS on low RAM) → select the 20 GB disk → confirm
-- [ ] Set a strong **root** password (password manager) → **Complete install** → the VM reboots
-- [ ] VM → Settings → CD/DVD → untick **Connected** (so it doesn't boot the installer again)
-- [ ] Shut down → Memory **2 GB** → power on. (Below OPNsense's official 3 GB VM minimum, but fine for this small lab with no IDS. If the web UI gets sluggish or services crash, go back to 3 GB and stop the Docker stacks.)
+- [x] Power on. At the login prompt use **`installer`** / **`opnsense`**
+- [x] Choose the keymap → **Install (UFS)** (lighter than ZFS on low RAM) → select the 20 GB disk → confirm
+- [x] Set a strong **root** password (password manager) → **Complete install** → the VM reboots
+- [x] VM → Settings → CD/DVD → untick **Connected** (so it doesn't boot the installer again)
+- [x] Shut down → Memory **2 GB** → power on. (Below OPNsense's official 3 GB VM minimum, but fine for this small lab with no IDS. If the web UI gets sluggish or services crash, go back to 3 GB and stop the Docker stacks.)
 
 ### 2.3 Console setup (interfaces and IPs)
 
-- [ ] Log in at the console as `root`
-- [ ] **Option 1 (Assign interfaces):** no LAGGs, no VLANs. WAN = the **first** NIC, LAN = the **second** NIC. Check the MAC addresses against VM → Settings → Network Adapter → Advanced if you're unsure.
-- [ ] **Option 2 (Set interface IP address) → LAN:**
+- [x] Log in at the console as `root`
+- [x] **Option 1 (Assign interfaces):** no LAGGs, no VLANs. WAN = the **first** NIC, LAN = the **second** NIC. Check the MAC addresses against VM → Settings → Network Adapter → Advanced if you're unsure.
+- [x] **Option 2 (Set interface IP address) → LAN:**
   - Configure IPv4 via DHCP? **No** → `10.10.10.3`, subnet bits **24**, upstream gateway: **none** (press Enter)
   - IPv6: **No** / none
   - **Enable the DHCP server on LAN? → No** ⚠️
   - Change web GUI protocol to HTTP? **No** (keep HTTPS)
-- [ ] **Option 2 → WAN:** no DHCP → `192.0.2.10`, bits **24**, no upstream gateway, no IPv6, **no DHCP server**
-- [ ] **Now plug in the LAN:** VM → Settings → Network Adapter 2 → tick **Connected**
+- [x] **Option 2 → WAN:** no DHCP → `192.0.2.10`, bits **24**, no upstream gateway, no IPv6, **no DHCP server**
+- [x] **Now plug in the LAN:** VM → Settings → Network Adapter 2 → tick **Connected**
 - ✔ From the host: `ping 10.10.10.3` replies
 - ✔ **Core lab check (do not skip):** on CLIENT01, as `.\localadmin` in an admin PowerShell: `ipconfig /release` then `ipconfig /renew`, then `ipconfig /all` → **DHCP Server `10.10.10.10`**, address in `.100–.199`, DNS `10.10.10.10`. If the DHCP server shows `10.10.10.3`, unplug FW01's LAN adapter immediately and turn off DHCP on FW01's LAN.
 - 📸 `p2-01-console-interfaces.png` · `p2-02-client-dhcp-still-dc01.png`
@@ -111,20 +111,20 @@ Step-by-step build plan. **You do every step yourself.** Each step has a check (
 
 Accept the self-signed certificate warning (lab only), sign in as `root`.
 
-- [ ] **General:** hostname `fw01`, domain `bayview.internal`, DNS server **`10.10.10.10`**, **untick** "Override DNS" (don't let WAN DHCP replace it)
-- [ ] **Time:** time server **`10.10.10.10`** (DC01 is the domain's time source; certificates and LDAPS need correct time), time zone **America/Toronto**
-- [ ] **WAN:** Static, `192.0.2.10/24`, no gateway. **Untick "Block RFC1918 Private Networks"** and **untick "Block bogon networks"**
+- [x] **General:** hostname `fw01`, domain `bayview.internal`, DNS server **`10.10.10.10`**, **untick** "Override DNS" (don't let WAN DHCP replace it)
+- [x] **Time:** time server **`10.10.10.10`** (DC01 is the domain's time source; certificates and LDAPS need correct time), time zone **America/Toronto**
+- [x] **WAN:** Static, `192.0.2.10/24`, no gateway. **Untick "Block RFC1918 Private Networks"** and **untick "Block bogon networks"**
   - Why: `192.0.2.0/24` is a documentation range, which OPNsense's bogon list blocks. On a real WAN with a public IP you'd leave both ticked.
-- [ ] **LAN:** `10.10.10.3/24` (already set)
-- [ ] Change the root password if prompted → Reload
-- [ ] **Interfaces → Settings:** confirm hardware CRC, TSO and LRO offloading are **disabled** (OPNsense's advice for VMs)
-- [ ] In DC01's DNS Manager, add an A record `fw01` → `10.10.10.3` (tick "Create associated PTR record")
+- [x] **LAN:** `10.10.10.3/24` (already set)
+- [x] Change the root password if prompted → Reload
+- [x] **Interfaces → Settings:** confirm hardware CRC, TSO and LRO offloading are **disabled** (OPNsense's advice for VMs)
+- [x] In DC01's DNS Manager, add an A record `fw01` → `10.10.10.3` (tick "Create associated PTR record")
 - ✔ **Interfaces → Overview** shows WAN `192.0.2.10` and LAN `10.10.10.3`, both up
 - ✔ **Services → DHCPv4 / Dnsmasq** (whichever your version shows): nothing enabled on LAN
 - ✔ `nslookup fw01.bayview.internal` on CLIENT01 returns `10.10.10.3`
-- [ ] Shut down FW01 → **Snapshot `FW01-clean`**
+- [x] Shut down FW01 → **Snapshot `FW01-clean`**
 - 📸 `p2-03-wizard-wan.png` · `p2-04-interfaces-overview.png`
-- [ ] `git push`
+- [x] `git push`
 
 ---
 
