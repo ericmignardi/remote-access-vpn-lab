@@ -132,9 +132,9 @@ Accept the self-signed certificate warning (lab only), sign in as `root`.
 
 Three small, additive changes to the core lab, as `adm-emignardi`:
 
-- [ ] **VPN group:** in `Bayview\Groups`, create Global Security group **`GG-VPN-Users`**, description `Allowed to connect to the remote-access VPN`. Members: `kwalsh`, `schen`, `tbergeron`, `emignardi`. (Production staff work on site; Priya's request comes in NET-004.)
-- [ ] **Service account:** in `Bayview\Service Accounts`, create **`svc-opnsense`**: standard user (Domain Users only), long random password (password manager), **Password never expires** ✓, **User cannot change password** ✓, description: `Used by FW01 (OPNsense) for VPN sign-in LDAP lookups. Owner: IT. Do not disable.` (the BAY-010 lesson, applied from day one)
-- [ ] **Return route:** DC01's default gateway is the VMware NAT (`10.10.10.2`), which knows nothing about VPN clients. Tell DC01 to send replies for the tunnel network back through FW01:
+- [x] **VPN group:** in `Bayview\Groups`, create Global Security group **`GG-VPN-Users`**, description `Allowed to connect to the remote-access VPN`. Members: `kwalsh`, `schen`, `tbergeron`, `emignardi`. (Production staff work on site; Priya's request comes in NET-004.)
+- [x] **Service account:** in `Bayview\Service Accounts`, create **`svc-opnsense`**: standard user (Domain Users only), long random password (password manager), **Password never expires** ✓, **User cannot change password** ✓, description: `Used by FW01 (OPNsense) for VPN sign-in LDAP lookups. Owner: IT. Do not disable.` (the BAY-010 lesson, applied from day one)
+- [x] **Return route:** DC01's default gateway is the VMware NAT (`10.10.10.2`), which knows nothing about VPN clients. Tell DC01 to send replies for the tunnel network back through FW01:
   ```powershell
   route -p add 10.10.20.0 mask 255.255.255.0 10.10.10.3
   ```
