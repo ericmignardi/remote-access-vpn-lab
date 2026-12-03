@@ -150,12 +150,12 @@ Three small, additive changes to the core lab, as `adm-emignardi`:
 
 ### 4.1 Trust the lab's root CA
 
-- [ ] Open `certs\bayview-root-ca.crt` from your **Help Desk-in-a-Box** folder in Notepad and copy all of it (`-----BEGIN CERTIFICATE-----` to `-----END CERTIFICATE-----`)
-- [ ] OPNsense → **System → Trust → Authorities → Add** → Method **Import an existing Certificate Authority** → name `Bayview-Root-CA` → paste the certificate (leave the private key **empty**) → Save
+- [x] Open `certs\bayview-root-ca.crt` from your **Help Desk-in-a-Box** folder in Notepad and copy all of it (`-----BEGIN CERTIFICATE-----` to `-----END CERTIFICATE-----`)
+- [x] OPNsense → **System → Trust → Authorities → Add** → Method **Import an existing Certificate Authority** → name `Bayview-Root-CA` → paste the certificate (leave the private key **empty**) → Save
 
 ### 4.2 Add AD as an authentication server
 
-- [ ] **System → Access → Servers → Add:**
+- [x] **System → Access → Servers → Add:**
   - Descriptive name `Bayview AD` · Type **LDAP**
   - Hostname `dc01.bayview.internal` · Port **636** · Transport **SSL - Encrypted** (choose `Bayview-Root-CA` if a CA field is shown)
   - Protocol version 3
@@ -165,7 +165,7 @@ Three small, additive changes to the core lab, as `adm-emignardi`:
   - Extended query: `memberOf=CN=GG-VPN-Users,OU=Groups,OU=Bayview,DC=bayview,DC=internal`
   - User naming attribute `sAMAccountName`
   - Save
-- [ ] **System → Access → Tester:** server `Bayview AD`
+- [x] **System → Access → Tester:** server `Bayview AD`
 - ✔ `schen` + her password → **authentication succeeded**
 - ✔ `drossi` + his password → **fails** (not in `GG-VPN-Users`: the group restriction works)
 - 📸 `p4-01-ldap-server.png` (hide the password) · `p4-02-tester-success.png` · `p4-03-tester-drossi-denied.png`
