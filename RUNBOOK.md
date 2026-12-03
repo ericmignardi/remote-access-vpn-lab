@@ -22,33 +22,33 @@ Step-by-step build plan. **You do every step yourself.** Each step has a check (
 
 ### Lab values
 
-| Item | Value |
-|---|---|
-| Office LAN (VMnet8) | `10.10.10.0/24`, gateway `10.10.10.2`, DHCP from DC01 (`.100–.199`) |
-| Host on VMnet8 | `10.10.10.1` (osTicket `:8080`, Snipe-IT `:8081`) |
-| DC01 | `10.10.10.10` |
-| **FW01 LAN** | **`10.10.10.3`** (outside the DHCP range) |
+| Item                            | Value                                                                 |
+| ------------------------------- | --------------------------------------------------------------------- |
+| Office LAN (VMnet8)             | `10.10.10.0/24`, gateway `10.10.10.2`, DHCP from DC01 (`.100–.199`)   |
+| Host on VMnet8                  | `10.10.10.1` (osTicket `:8080`, Snipe-IT `:8081`)                     |
+| DC01                            | `10.10.10.10`                                                         |
+| **FW01 LAN**                    | **`10.10.10.3`** (outside the DHCP range)                             |
 | **Simulated internet (VMnet3)** | **`192.0.2.0/24`**, VMware DHCP `.128–.254`, host adapter `192.0.2.1` |
-| **FW01 WAN** | **`192.0.2.10`** (the "public" VPN address) |
-| **VPN tunnel network** | **`10.10.20.0/24`** |
-| VPN | OpenVPN, UDP `1194` |
-| VPN group / service account | `GG-VPN-Users` / `svc-opnsense` |
+| **FW01 WAN**                    | **`192.0.2.10`** (the "public" VPN address)                           |
+| **VPN tunnel network**          | **`10.10.20.0/24`**                                                   |
+| VPN                             | OpenVPN, UDP `1194`                                                   |
+| VPN group / service account     | `GG-VPN-Users` / `svc-opnsense`                                       |
 
 ---
 
 ## Phase 0: Prep, repo and safety · ~0.5 day
 
-- [ ] Write down your free disk space: `____ GB`
-- [ ] Create a **public** GitHub repo `remote-access-vpn-lab`. `git init` here and add the remote. First commit: `Initial plan`
-- [ ] Shut down both VMs → snapshots **`DC01-pre-vpn`** and **`CLIENT01-pre-vpn`** (delete any non-`lab-complete` snapshot first to stay at 2)
-- [ ] Download the **OPNsense DVD image** (`OPNsense-26.x-dvd-amd64.iso.bz2`) from opnsense.org → Download (architecture amd64, image type **dvd**). Also download the checksum file.
-- [ ] Check the hash in PowerShell and compare it with the checksum file:
+- [x] Write down your free disk space: `111 GB`
+- [x] Create a **public** GitHub repo `remote-access-vpn-lab`. `git init` here and add the remote. First commit: `Initial plan`
+- [x] Shut down both VMs → snapshots **`DC01-pre-vpn`** and **`CLIENT01-pre-vpn`** (delete any non-`lab-complete` snapshot first to stay at 2)
+- [x] Download the **OPNsense DVD image** (`OPNsense-26.x-dvd-amd64.iso.bz2`) from opnsense.org → Download (architecture amd64, image type **dvd**). Also download the checksum file.
+- [x] Check the hash in PowerShell and compare it with the checksum file:
   ```powershell
   Get-FileHash .\OPNsense-26.*-dvd-amd64.iso.bz2 -Algorithm SHA256
   ```
-- [ ] Extract it (7-Zip, or right-click → Extract All if your Windows supports `.bz2`) to get the `.iso`. Keep the ISO with your other ISOs, **not** in this repo.
+- [x] Extract it (7-Zip, or right-click → Extract All if your Windows supports `.bz2`) to get the `.iso`. Keep the ISO with your other ISOs, **not** in this repo.
 - ✔ The hashes match
-- [ ] `git push`
+- [x] `git push`
 
 ---
 
@@ -258,14 +258,14 @@ If export insists on a client certificate, the instance is still set to require 
 
 Capture each of these, save as `.pcapng`, and write 3–5 lines per capture in `captures/README.md`: what you did, the display filter, and what the packets prove.
 
-| # | Where | Do this while capturing | Filter | What to point out |
-|---|---|---|---|---|
-| 1 | Office, Ethernet0 | `ipconfig /release` then `/renew` (admin) | `dhcp` | Discover → Offer → Request → ACK; options 3 (router), 6 (DNS), 15 (domain) come from DC01 |
-| 2 | Office, Ethernet0 | `nslookup dc01.bayview.internal` | `dns` | Query and response, which server answered |
-| 3 | Office, Ethernet0 | Open `\\dc01.bayview.internal\Company` | `tcp.port == 445` | SYN / SYN-ACK / ACK, then SMB2 negotiate |
-| 4 | Office, Ethernet0 | `Test-NetConnection 10.10.10.10 -Port 8443` | `tcp.port == 8443` | Only SYNs and **retransmissions**, no reply: DC01's Windows Firewall **silently dropped** them, which is why the test takes ~20 seconds to fail. Compare with #3. (A closed port with no firewall in front answers with an immediate RST instead.) |
-| 5 | Home, Ethernet0 | Connect the VPN, open the S: share | `udp.port == 1194` | Only encrypted UDP 1194 to `192.0.2.10`: no SMB, no DNS visible |
-| 6 | Home, VPN adapter | Same as #5 | `dns or tcp.port == 445` | Inside the tunnel, the same DNS and SMB traffic as in the office |
+| #   | Where             | Do this while capturing                     | Filter                   | What to point out                                                                                                                                                                                                                                  |
+| --- | ----------------- | ------------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Office, Ethernet0 | `ipconfig /release` then `/renew` (admin)   | `dhcp`                   | Discover → Offer → Request → ACK; options 3 (router), 6 (DNS), 15 (domain) come from DC01                                                                                                                                                          |
+| 2   | Office, Ethernet0 | `nslookup dc01.bayview.internal`            | `dns`                    | Query and response, which server answered                                                                                                                                                                                                          |
+| 3   | Office, Ethernet0 | Open `\\dc01.bayview.internal\Company`      | `tcp.port == 445`        | SYN / SYN-ACK / ACK, then SMB2 negotiate                                                                                                                                                                                                           |
+| 4   | Office, Ethernet0 | `Test-NetConnection 10.10.10.10 -Port 8443` | `tcp.port == 8443`       | Only SYNs and **retransmissions**, no reply: DC01's Windows Firewall **silently dropped** them, which is why the test takes ~20 seconds to fail. Compare with #3. (A closed port with no firewall in front answers with an immediate RST instead.) |
+| 5   | Home, Ethernet0   | Connect the VPN, open the S: share          | `udp.port == 1194`       | Only encrypted UDP 1194 to `192.0.2.10`: no SMB, no DNS visible                                                                                                                                                                                    |
+| 6   | Home, VPN adapter | Same as #5                                  | `dns or tcp.port == 445` | Inside the tunnel, the same DNS and SMB traffic as in the office                                                                                                                                                                                   |
 
 **Before committing any capture:** apply the filter `ntlmssp or kerberos`. If it matches anything, **don't commit that file.** Authentication exchanges can be cracked offline, even lab ones, and publishing them is a bad habit. Captures 1, 2, 4 and 5 are safe to publish; keep 3 and 6 local and use screenshots instead.
 
@@ -299,15 +299,15 @@ Work through [TICKETS.md](TICKETS.md) in order. For each: do the lab setup, have
 
 ## Quick reference
 
-| Task | Command / place |
-|---|---|
-| Is the tunnel up? | OPNsense **VPN → OpenVPN → Connection Status** · client: `ipconfig` shows `10.10.20.x` |
-| What's the firewall doing? | **Firewall → Log Files → Live View** (filter by interface or port) |
-| Test a port from FW01 | **Interfaces → Diagnostics → Port Probe** |
-| Test a port from Windows | `Test-NetConnection <host> -Port <n>` |
-| Trace the path | `tracert -d 10.10.10.10` |
-| Route table | `route print` (Windows) · **System → Routes → Status** (OPNsense) |
-| Which DNS server answered? | `nslookup <name>` (first two lines) · `Resolve-DnsName <name>` |
-| AD sign-in test from FW01 | **System → Access → Tester** |
-| Lockout source | DC01 Security log, Event **4740** (caller computer) and **4625** / **4771** (failed sign-ins) |
-| Back to the office | Shut down → CLIENT01 NIC = NAT → boot → `ipconfig /all` |
+| Task                       | Command / place                                                                               |
+| -------------------------- | --------------------------------------------------------------------------------------------- |
+| Is the tunnel up?          | OPNsense **VPN → OpenVPN → Connection Status** · client: `ipconfig` shows `10.10.20.x`        |
+| What's the firewall doing? | **Firewall → Log Files → Live View** (filter by interface or port)                            |
+| Test a port from FW01      | **Interfaces → Diagnostics → Port Probe**                                                     |
+| Test a port from Windows   | `Test-NetConnection <host> -Port <n>`                                                         |
+| Trace the path             | `tracert -d 10.10.10.10`                                                                      |
+| Route table                | `route print` (Windows) · **System → Routes → Status** (OPNsense)                             |
+| Which DNS server answered? | `nslookup <name>` (first two lines) · `Resolve-DnsName <name>`                                |
+| AD sign-in test from FW01  | **System → Access → Tester**                                                                  |
+| Lockout source             | DC01 Security log, Event **4740** (caller computer) and **4625** / **4771** (failed sign-ins) |
+| Back to the office         | Shut down → CLIENT01 NIC = NAT → boot → `ipconfig /all`                                       |
