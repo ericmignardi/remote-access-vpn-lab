@@ -288,12 +288,12 @@ Work through NET-001 to NET-005 in [TICKETS.md](TICKETS.md), in order (NET-006 t
 
 ## Phase 9: Wrap up · ~0.5 day
 
-- [ ] CLIENT01 back on **NAT**, lease from DC01 confirmed
-- [ ] FW01: export a config backup (System → Configuration → Backups) and keep it **outside** the repo. Shut FW01 down when you're not using it. Leaving it off doesn't affect the rest of the lab (DC01's route to `10.10.20.0/24` is simply unused).
-- [ ] Add your best 8–12 screenshots to the README; write **Lessons learned**; status → ✅ Complete
-- [ ] Snapshots: back to 2 per VM
-- [ ] Final `git push`, pin the repo
-- [ ] Tell Claude "the VPN lab is finished" → final resume bullets + profile update
+- [x] CLIENT01 back on **NAT**, lease from DC01 confirmed
+- [x] FW01: export a config backup (System → Configuration → Backups) and keep it **outside** the repo. Shut FW01 down when you're not using it. Leaving it off doesn't affect the rest of the lab (DC01's route to `10.10.20.0/24` is simply unused).
+- [x] Add your best 8–12 screenshots to the README; write **Lessons learned**; status → ✅ Complete
+- [x] Snapshots: back to 2 per VM
+- [x] Final `git push`, pin the repo
+- [x] Tell Claude "the VPN lab is finished" → final resume bullets + profile update
 
 ---
 
