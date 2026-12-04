@@ -278,11 +278,11 @@ Capture each of these, save as `.pcapng`, and write 3–5 lines per capture in `
 
 ## Phase 8: Work the tickets · ~1–1.5 days
 
-Work through [TICKETS.md](TICKETS.md) in order. For each: do the lab setup, have the user report it (from home, they phone it in; you log it in osTicket from the host as `emignardi`, Source: Phone), troubleshoot it layer by layer, fix it, undo the setup, and fill in the write-up.
+Work through NET-001 to NET-005 in [TICKETS.md](TICKETS.md), in order (NET-006 to NET-008 are stretch goals for later). For each: do the lab setup, have the user report it (from home, they phone it in; you log it in osTicket from the host as `emignardi`, Source: Phone), troubleshoot it layer by layer, fix it, undo the setup, and fill in the write-up.
 
 - 📸 At least 2 per ticket
-- [ ] **End of every session:** CLIENT01 back on NAT (Phase 6.4)
-- [ ] Push after every 2–3 tickets
+- [x] **End of every session:** CLIENT01 back on NAT (Phase 6.4)
+- [x] Push after every 2–3 tickets
 
 ---
 
